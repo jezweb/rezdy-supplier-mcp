@@ -12,22 +12,109 @@ A Model Context Protocol (MCP) server for integrating with the Rezdy Supplier AP
 - **Rate Limiting**: Automatic rate limiting (100 calls/minute) with queuing
 - **Environment Support**: Both staging and production environments
 
-## Installation
+## Quick Start
+
+### 1. Installation
+
+First, clone and build the MCP server:
 
 ```bash
+git clone https://github.com/jezweb/rezdy-supplier-mcp.git
+cd rezdy-supplier-mcp
 npm install
 npm run build
 ```
 
-## Configuration
+### 2. Setup with Claude Desktop
 
-Before using the server, you need to configure it with your Rezdy API credentials:
+Add the server to your Claude Desktop configuration:
 
+**On macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+**On Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
+
+```json
+{
+  "mcpServers": {
+    "rezdy-supplier": {
+      "command": "node",
+      "args": ["/path/to/rezdy-supplier-mcp/build/index.js"]
+    }
+  }
+}
+```
+
+### 3. Setup with Other Editors
+
+#### Roo (Roo.dev)
+Add to your Roo configuration:
+```json
+{
+  "mcp": {
+    "servers": {
+      "rezdy-supplier": {
+        "command": "node",
+        "args": ["/path/to/rezdy-supplier-mcp/build/index.js"]
+      }
+    }
+  }
+}
+```
+
+#### Cline (VS Code Extension)
+1. Install the Cline extension in VS Code
+2. Open VS Code settings (Cmd/Ctrl + ,)
+3. Search for "Cline MCP"
+4. Add server configuration:
+```json
+{
+  "cline.mcp.servers": {
+    "rezdy-supplier": {
+      "command": "node",
+      "args": ["/path/to/rezdy-supplier-mcp/build/index.js"]
+    }
+  }
+}
+```
+
+#### Cursor
+1. Open Cursor Settings
+2. Navigate to Extensions > MCP
+3. Add server:
+```json
+{
+  "mcpServers": {
+    "rezdy-supplier": {
+      "command": "node",
+      "args": ["/path/to/rezdy-supplier-mcp/build/index.js"]
+    }
+  }
+}
+```
+
+### 4. Get Your Rezdy API Key
+
+1. Log into your Rezdy account
+2. Go to Settings > API Keys
+3. Create a new API key for your application
+4. Copy the API key for configuration
+
+### 5. Configure the Server
+
+Once connected, configure the server with your Rezdy credentials:
+
+```
+Use the rezdy_configure tool with:
+- apiKey: "your-rezdy-api-key"
+- environment: "staging" or "production"
+```
+
+**Example**: "Configure Rezdy with my API key abc123 for staging environment"
+
+The assistant will run:
 ```typescript
-// Configure the server (run this first)
 rezdy_configure({
-  apiKey: "your-rezdy-api-key",
-  environment: "staging" // or "production"
+  apiKey: "abc123",
+  environment: "staging"
 })
 ```
 
@@ -54,7 +141,37 @@ rezdy_configure({
 - `rezdy_search_customers` - Search customers
 - `rezdy_get_categories` - Get product categories
 
-## Usage Examples
+## How to Use
+
+Once configured, you can interact with Rezdy through natural language. Here are some examples:
+
+### Getting Started
+- **"Configure Rezdy with my API key abc123 for staging"**
+- **"Show me all my active products"**
+- **"Get categories for my products"**
+
+### Product Management
+- **"Search for products with 'tour' in the name"**
+- **"Create a new product called 'Sydney Harbor Cruise' with code SHC001 for $89.99"**
+- **"Show me details for product ID 123"**
+
+### Booking Management  
+- **"Find all bookings for this week"**
+- **"Search for bookings for product 456"**
+- **"Create a booking for John Doe (john@example.com) for product 123"**
+- **"Get a quote for 2 people on session xyz123"**
+
+### Availability Management
+- **"Show availability for product 123 next week"**
+- **"Create availability for product 456 tomorrow from 9am to 5pm with 20 capacity"**
+
+### Customer Management
+- **"Search for customer with email john@example.com"**
+- **"Find all customers from last month"**
+
+## Usage Examples (Technical)
+
+If you need to see the exact tool calls, here are examples:
 
 ### 1. Configure the Server
 ```typescript
@@ -139,6 +256,34 @@ The server provides comprehensive error handling:
 - Validates all input parameters using Zod schemas
 - Handles Rezdy API errors gracefully
 - Provides clear error messages for debugging
+
+## Troubleshooting
+
+### Common Issues
+
+#### "Rezdy client not configured" Error
+- Make sure to run the configuration step first: "Configure Rezdy with my API key..."
+- Verify your API key is correct and has proper permissions
+
+#### "Rate limit exceeded" Error  
+- The server automatically handles rate limiting, but if you see this error, wait a minute and try again
+- Consider reducing the frequency of requests
+
+#### Server Not Found in Claude Desktop
+- Check that the path in your `claude_desktop_config.json` is correct
+- Ensure the server was built successfully (`npm run build`)
+- Restart Claude Desktop after making configuration changes
+
+#### Permission Errors
+- Make sure the `build/index.js` file has execute permissions
+- On Unix systems: `chmod +x build/index.js`
+
+### Getting Help
+
+If you encounter issues:
+1. Check the [Issues page](https://github.com/jezweb/rezdy-supplier-mcp/issues)
+2. Review the Rezdy API documentation
+3. Verify your API key permissions in Rezdy settings
 
 ## Development
 
