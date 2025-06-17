@@ -1,0 +1,42 @@
+{
+  "name": "rezdy-supplier-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Rezdy Supplier API - manage products, availability, bookings, and customers",
+  "main": "build/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node build/index.js",
+    "dev": "tsx src/index.ts",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "rezdy",
+    "supplier",
+    "api",
+    "booking",
+    "tours",
+    "activities"
+  ],
+  "author": "jezweb",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "node-fetch": "^3.3.2",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jezweb/rezdy-supplier-mcp.git"
+  },
+  "homepage": "https://github.com/jezweb/rezdy-supplier-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/jezweb/rezdy-supplier-mcp/issues"
+  }
+}
