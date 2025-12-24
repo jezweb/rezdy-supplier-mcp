@@ -12,7 +12,6 @@ import {
 
 export class RezdyClient {
   private config: RezdyConfig;
-  private rateLimitQueue: Array<() => Promise<any>> = [];
   private rateLimitLastReset = Date.now();
   private rateLimitCount = 0;
   private readonly rateLimitMax = 100;
