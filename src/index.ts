@@ -13,6 +13,7 @@ import { RezdyConfigSchema } from './types.js';
 import {
   SearchProductsSchema,
   CreateProductSchema,
+  GetProductSchema,
   SearchBookingsSchema,
   CreateBookingSchema,
   SearchAvailabilitySchema,
@@ -309,7 +310,7 @@ class RezdySupplierServer {
           case 'rezdy_create_availability':
             return await this.handleCreateAvailability(args);
           case 'rezdy_get_categories':
-            return await this.handleGetCategories(args);
+            return await this.handleGetCategories();
           case 'rezdy_search_customers':
             return await this.handleSearchCustomers(args);
           default:
@@ -384,9 +385,9 @@ class RezdySupplierServer {
     };
   }
 
-  private async handleGetProduct(args: any) {
+  private async handleGetProduct(args: unknown) {
     const client = this.ensureClient();
-    const { productId } = args;
+    const { productId } = GetProductSchema.parse(args);
     const response = await client.getProduct(productId);
     
     return {
@@ -474,7 +475,7 @@ class RezdySupplierServer {
     };
   }
 
-  private async handleGetCategories(args: any) {
+  private async handleGetCategories() {
     const client = this.ensureClient();
     const response = await client.getCategories();
     

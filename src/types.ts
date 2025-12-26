@@ -87,6 +87,10 @@ export const CreateAvailabilitySchema = z.object({
 
 export type CreateAvailabilityParams = z.infer<typeof CreateAvailabilitySchema>;
 
+export const GetProductSchema = z.object({
+  productId: z.number(),
+});
+
 export interface RezdyApiResponse<T = any> {
   requestId: string;
   success: boolean;
